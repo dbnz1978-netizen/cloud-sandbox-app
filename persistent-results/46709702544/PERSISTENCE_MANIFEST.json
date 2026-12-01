@@ -1,0 +1,25 @@
+{
+  "status": "published",
+  "execution_status": "skipped",
+  "execute_step_outcome": "success",
+  "repository": "dbnz1978-netizen/cloud-sandbox-app",
+  "run_id": "46709702544",
+  "run_attempt": 1,
+  "source_commit": "1e2008e0e7bc9f00746b58395eb03e0c8db85cb0",
+  "results_branch": "sandbox-results/run-46709702544-attempt-1",
+  "published_at_utc": "2026-12-01T18:00:50.130048+00:00",
+  "persisted_file_count": 1,
+  "persisted_bytes": 225,
+  "artifact_only_file_count": 0,
+  "artifact_only_files": [],
+  "excluded_sensitive_file_count": 0,
+  "excluded_sensitive_files": [],
+  "persisted_files": [
+    {
+      "path": "dispatch.json",
+      "size_bytes": 225,
+      "sha256": "8c888e59e113ce04cbda7395a379b167bbf449a59c48d5a2117983a11d726db7"
+    }
+  ],
+  "actions_artifact": "cloud-sandbox-task-results-46709702544"
+}
