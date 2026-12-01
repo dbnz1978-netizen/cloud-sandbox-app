@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from datetime import datetime, timezone
@@ -12,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 MANIFEST_NAME = "INSTALLATION_MANIFEST.json"
+DISTRIBUTION_MANIFEST_NAME = "DISTRIBUTION_MANIFEST.json"
 VERSION_NAME = "VERSION.json"
 OUTPUT_DIR_NAME = "cloud-sandbox-output/bootstrap-install"
 BOOTSTRAP_WORKFLOW = ".github/workflows/cloud-sandbox-bootstrap.yml"
@@ -82,6 +84,13 @@ def collect_source_files(source_root: Path) -> list[tuple[str, Path, str]]:
         if not raw:
             continue
         relative = safe_relative_path(raw)
+        if relative.as_posix() in {
+            ".github/workflows/publish-distribution.yml",
+            ".github/scripts/publish_cloud_sandbox_distribution.py",
+            ".github/distribution/README.md",
+            "docs/PUBLISH_TO_DISTRIBUTION_RU.md",
+        }:
+            continue  # Maintainer-only publishing assets are never installed into target repositories.
         if set(relative.parts) & EXCLUDED_PARTS or relative.suffix.lower() in EXCLUDED_SUFFIXES:
             continue
         if relative.name == MANIFEST_NAME:
@@ -96,6 +105,58 @@ def collect_source_files(source_root: Path) -> list[tuple[str, Path, str]]:
         raise BootstrapError("The source package contains no tracked files.")
     return sorted(entries, key=lambda item: item[0].casefold())
 
+
+
+def verify_distribution_manifest(
+    source_root: Path,
+    entries: list[tuple[str, Path, str]],
+    expected_repository: str,
+    expected_branch: str,
+    source_version: dict[str, Any],
+) -> None:
+    manifest_path = source_root / DISTRIBUTION_MANIFEST_NAME
+    if not manifest_path.exists():
+        return  # Compatibility with the first candidate snapshot before manifest publication.
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise BootstrapError("DISTRIBUTION_MANIFEST.json is not a regular file.")
+    payload = load_json(manifest_path, DISTRIBUTION_MANIFEST_NAME)
+    if payload.get("schema") != "cloud-agent-cloud-sandbox.distribution-manifest":
+        raise BootstrapError("DISTRIBUTION_MANIFEST.json has an unknown schema.")
+    if payload.get("distribution_repository") != expected_repository:
+        raise BootstrapError("Distribution manifest repository does not match the configured source.")
+    if payload.get("distribution_branch") != expected_branch:
+        raise BootstrapError("Distribution manifest branch does not match the configured source.")
+    if payload.get("version") != source_version.get("version"):
+        raise BootstrapError("Distribution manifest version does not match VERSION.json.")
+    expected_files = payload.get("files")
+    if not isinstance(expected_files, dict):
+        raise BootstrapError("Distribution manifest files map is invalid.")
+
+    actual_files = {
+        path: digest
+        for path, _source_path, digest in entries
+        if path != DISTRIBUTION_MANIFEST_NAME
+    }
+    normalized_expected: dict[str, str] = {}
+    for raw_path, raw_digest in expected_files.items():
+        relative = safe_relative_path(str(raw_path)).as_posix()
+        digest = str(raw_digest).lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise BootstrapError(f"Distribution manifest has an invalid SHA-256 value for {relative}.")
+        normalized_expected[relative] = digest
+
+    if set(normalized_expected) != set(actual_files):
+        missing = sorted(set(normalized_expected) - set(actual_files))
+        unexpected = sorted(set(actual_files) - set(normalized_expected))
+        raise BootstrapError(
+            f"Distribution manifest file list mismatch; missing={missing}; unexpected={unexpected}"
+        )
+    mismatches = sorted(
+        path for path, digest in normalized_expected.items()
+        if actual_files.get(path) != digest
+    )
+    if mismatches:
+        raise BootstrapError(f"Distribution SHA-256 verification failed for: {mismatches}")
 
 def load_previous_manifest(target_root: Path) -> dict[str, Any] | None:
     path = target_root / MANIFEST_NAME
@@ -163,6 +224,10 @@ def main() -> int:
         report["source_commit"] = source_commit
         report["version"] = version["version"]
 
+        # Verify the fetched distribution snapshot before any early-return path.
+        source_files = collect_source_files(source_root)
+        verify_distribution_manifest(source_root, source_files, args.source_repository, args.source_branch, version)
+
         if previous:
             old_source = previous.get("source", {})
             if isinstance(old_source, dict) and old_source.get("commit") == source_commit:
@@ -172,7 +237,6 @@ def main() -> int:
                 print("CLOUD_SANDBOX_BOOTSTRAP=UP_TO_DATE")
                 return 0
 
-        source_files = collect_source_files(source_root)
         source_paths = {path for path, _, _ in source_files}
         previous_files = previous.get("files", {}) if previous else {}
         if not isinstance(previous_files, dict):

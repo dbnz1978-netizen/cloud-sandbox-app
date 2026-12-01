@@ -11,7 +11,7 @@
 1. Создайте **пустой** репозиторий GitHub с основной веткой `main`. Не добавляйте README, LICENSE и .gitignore: установщик принесёт файлы сам.
 2. Включите GitHub Actions в Settings → Actions → General.
 3. Создайте fine-grained Personal Access Token для целевого репозитория и сохраните его в Settings → Secrets and variables → Actions как `CLOUD_SANDBOX_INSTALL_TOKEN`. Выдайте только нужному репозиторию права **Contents: Read and write**, **Workflows: Read and write**, **Pull requests: Read and write**.
-4. Центральный источник `dbnz1978-netizen/cloud-sandbox-app` публичный. Секрет `CLOUD_SANDBOX_SOURCE_TOKEN` для скачивания пакета не требуется. Не создавайте его без отдельной необходимости.
+4. Центральный источник `dbnz1978-netizen/cloud-sandbox-app` публичный. Секрет `CLOUD_SANDBOX_SOURCE_TOKEN` для скачивания пакета не требуется.
 5. Добавьте в `main` ровно один файл по пути `.github/workflows/cloud-sandbox-bootstrap.yml`. Содержимое можно взять из [центрального шаблона](https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/.github/workflows/cloud-sandbox-bootstrap.yml). Сохраните файл непосредственно в `main`.
 
 После сохранения GitHub должен автоматически запустить workflow **Cloud Sandbox - Bootstrap and update**. Это происходит потому, что GitHub проверяет workflow-файлы, присутствующие в commit, вызвавшем событие push. Если автоматический запуск не появился, откройте Actions, выберите этот workflow и нажмите **Run workflow**, указав `main`.
@@ -50,7 +50,7 @@
 ## Ограничения первой версии установщика
 
 - Для первого запуска целевой репозиторий должен быть пустым, кроме файла установщика.
-- На текущем этапе источник — ветка `main` публичного репозитория распространения, а не GitHub Release. Поэтому устанавливается последний commit этой ветки.
+- На текущем этапе источник — ветка `main` публичного репозитория распространения. Поэтому устанавливается последний commit этой ветки.
 - Публичный канал `dbnz1978-netizen/cloud-sandbox-app` доступен другим аккаунтам без `CLOUD_SANDBOX_SOURCE_TOKEN`.
 - Установка ядра песочницы не подключает сайт и не устанавливает PHP на хостинг. Настройка `SITE_HANDLER_API_KEY`, PHP Site Handler и MySQL выполняется отдельно, после успешной проверки ядра.
 
