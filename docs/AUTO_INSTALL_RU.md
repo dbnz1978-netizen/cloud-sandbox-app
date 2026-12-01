@@ -27,7 +27,7 @@ Workflow выполняется в целевом репозитории и от
 Для настройки другого источника можно задать Repository Variables:
 
 - `CLOUD_SANDBOX_SOURCE_REPOSITORY` — имя репозитория в формате `owner/name`;
-- `CLOUD_SANDBOX_SOURCE_BRANCH` — ветка источника. По умолчанию `template`.
+- `CLOUD_SANDBOX_SOURCE_BRANCH` — ветка источника. По умолчанию `main`.
 
 ## Алгоритм защиты пользовательских файлов
 
