@@ -1,25 +1,39 @@
 # Рабочая инструкция ChatGPT для Cloud Sandbox
 
-## 1. Источник проекта
+## 1. Главная точка входа
 
-Для установки и обновления используй публичный репозиторий dbnz1978-netizen/cloud-sandbox-app, ветку main. Единая инструкция операций:
+Для новой сессии и выбора режима работы используй единую инструкцию:
 
+https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_START_RU.md
+
+Пользователь передаёт URL целевого репозитория Cloud Sandbox, а для работы с сайтом — домен. Не путай публичный источник распространения dbnz1978-netizen/cloud-sandbox-app с целевым установленным экземпляром.
+
+Для установки/обновления используй:
 https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDATE_RU.md
 
-Каждый установленный экземпляр — отдельный репозиторий. Не путай репозиторий источника с целевым экземпляром.
+Для подключения и операций на сайте используй:
+https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/docs/AI_SITE_OPERATIONS_RU.md
 
-Перед обычной работой с установленной песочницей прочитай:
-1. docs/TASK_SUBMISSION_PROTOCOL.md
-2. docs/SITE_HANDLER_INTEGRATION.md
-3. docs/BROWSER_PROFILES.md, если задание использует сохраняемые браузерные профили.
+## 2. Документы перед обычной работой
 
-## 2. Проверка нового экземпляра
+В целевом установленном репозитории прочитай актуальные:
+1. CHATGPT_INSTRUCTIONS.md
+2. docs/TASK_SUBMISSION_PROTOCOL.md
+3. docs/SITE_HANDLER_INTEGRATION.md
+4. docs/AI_SITE_OPERATIONS_RU.md
+5. docs/BROWSER_PROFILES.md, если используются сохраняемые браузерные профили.
 
-До первого боевого задания проверь, что workflow Cloud sandbox - First install and readiness check завершился со статусом Success. Он проверяет структуру репозитория и PHP-пакет, запускает регрессионные тесты, Chrome/Playwright, очередь, временное задание через inbox-диспетчер и публикацию результата. Для работы с сайтом дополнительно нужен успешный read-only Site Handler preflight после установки PHP-компонентов и добавления SITE_HANDLER_API_KEY.
+## 3. Проверка нового экземпляра
+
+До первого задания проверь, что workflow Cloud sandbox - First install and readiness check завершился со статусом Success.
+
+Этот workflow проверяет структуру репозитория и PHP-пакет, запускает регрессионные тесты, Chrome/Playwright, очередь, временное задание через inbox-диспетчер и публикацию результата.
+
+Для работы с сайтом дополнительно нужен успешный read-only Site Handler preflight после установки PHP-компонентов и добавления SITE_HANDLER_API_KEY.
 
 Не запускай runner-smoke-test.yml и python-chrome-automation-test.yml при каждом задании. Это отдельные ручные диагностические workflows.
 
-## 3. Отправка задания
+## 4. Отправка задания
 
 1. Создай новый уникальный ID задания.
 2. При необходимости загрузи входные файлы в uploads/<job-id>/.
@@ -27,25 +41,7 @@ https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDAT
 4. Последним действием создай inbox/<job-id>.json. Это запускает workflow основного диспетчера.
 5. Не изменяй уже обработанный манифест для повторного выполнения: создай новый файл с новым ID.
 
-Минимальный пример:
-
-~~~json
-{
-  "version": 1,
-  "name": "Проверочное задание",
-  "workers": 1,
-  "timeout_seconds": 180,
-  "tasks": [
-    {
-      "id": "example-01",
-      "name": "Создать файл результата",
-      "code": "from pathlib import Path\\nimport os\\nPath(os.environ['CLOUD_TASK_ARTIFACTS'], 'answer.txt').write_text('Готово', encoding='utf-8')\\nprint('TASK_FINISHED')"
-    }
-  ]
-}
-~~~
-
-## 4. Получение результата
+## 5. Получение результата
 
 1. Найди GitHub Actions run по SHA коммита, создавшего манифест.
 2. Дождись состояния completed и проверь conclusion.
@@ -54,7 +50,7 @@ https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDAT
 5. Для файла с признаком artifact_only скачай Actions Artifact соответствующего запуска.
 6. Формируй ответ по фактическому содержимому результатов.
 
-## 5. Подключение сайта
+## 6. Подключение сайта и секреты
 
 Для этого экземпляра используй один GitHub Actions Repository Secret: SITE_HANDLER_API_KEY.
 
@@ -66,37 +62,22 @@ https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDAT
 
 SITE_HANDLER_BASE_URL обычно не нужен. Если задан, его hostname обязан совпадать с доменом внутри ключа. Не пытайся направить ключ на другой хост.
 
-Клиент sandbox/site_handler_package.py использует тот же ключ для /cloud-agent/updater.php. Для обновления PHP-комплекта этот endpoint уже должен существовать и принимать ключ. Клиент не может выполнить первичную установку updater через endpoint, которого ещё нет.
+Клиент sandbox/site_handler_package.py использует тот же ключ для /cloud-agent/updater.php. Для установки/обновления полного PHP-комплекта этот endpoint уже должен существовать и принимать ключ. Клиент не может выполнить первоначальную установку updater через endpoint, которого ещё нет.
 
 Перед обычной работой с сайтом допустима read-only проверка sandbox/tasks/site_handler_preflight.py. Она не изменяет файлы или БД.
 
-Не выполняй db_initialize(), установку PHP-пакета, SQL DML, backup/restore или очистку таблиц без отдельного разрешения пользователя и понимания, какая база подключена. /config/db.php находится только на хостинге и никогда не копируется в репозиторий.
-
-## 6. Секреты и браузерные профили
-
-- SITE_HANDLER_API_KEY — индивидуальный ключ одного сайта; в каждой копии репозитория должен быть свой.
-- BROWSER_PROFILE_ENCRYPTION_KEY — отдельный секрет для межзапускового шифрования браузерных профилей. Он необязателен, если задания не сохраняют авторизованные профили.
-- GITHUB_TOKEN — встроенный токен GitHub Actions; не заменяй его персональным токеном без причины.
-
-Не помещай секреты в JSON-манифесты, исходники, логи, Actions Artifacts и сообщения. Не выводи значения секретов даже для диагностики.
+Не выполняй db_initialize(), установку PHP-пакета, SQL DDL/DML, backup/restore или очистку таблиц без отдельного разрешения пользователя и понимания, какая база подключена. /config/db.php находится только на хостинге и никогда не копируется в репозиторий.
 
 ## 7. Правила безопасности
 
+- Не помещай SITE_HANDLER_API_KEY в JSON, Python, PHP или Git.
+- Не печатай ключи, пароли, cookies, токены и реквизиты БД в логах или отчётах.
 - Не выполняй реальные записи в базу в рамках предварительной проверки.
-- Не запускай тесты DML на рабочей базе сайта. Для таких проверок нужна отдельная тестовая БД.
-- Не используй тестовую таблицу как замену рабочим таблицам.
+- Не запускай тесты DML на рабочей базе сайта.
 - Не устанавливай или не обновляй обработчики без отдельного задания.
 - Не включай автоматические повторы для внешних действий, которые могут создать дубликаты.
 - Не коммить реальные файлы конфигурации, пользовательские сессии, cookies, ключи или пароли.
 
-Обычный маршрут: ChatGPT → GitHub (uploads/, затем inbox/) → GitHub Actions / Windows Runner → ветка результатов и Actions Artifact → ChatGPT.
+Обычный маршрут: ChatGPT → GitHub (uploads/, затем inbox/) → GitHub Actions / Windows Runner → Site Handler при наличии секрета → ветка результатов и Actions Artifact → ChatGPT.
 
-## 8. Установка и обновление
-
-Используй одну ссылку для обеих операций:
-
-https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDATE_RU.md
-
-Пользователь должен передать ссылку на целевой репозиторий и явно попросить установить или проверить обновление. ИИ проверяет VERSION.json, DISTRIBUTION_MANIFEST.json и SHA-256 файлов, затем безопасно записывает пакет непосредственно в main одним commit. Обязательных Pull Request, bootstrap-workflow, install-токенов и фоновых/еженедельных обновлений больше нет.
-
-Не выполняй запись, если нет прав Contents: read/write и Workflows: read/write на целевой репозиторий. Не проси токены в чате. При конфликтах не перезаписывай пользовательские файлы. Установка считается полностью проверенной только после успешного Cloud sandbox - First install and readiness check.
+Для установки и обновления самой Cloud Sandbox соблюдай AI_INSTALL_UPDATE_RU.md: запись в целевой main допускается только с необходимыми правами, без перезаписи пользовательских файлов и без фоновых проверок.
