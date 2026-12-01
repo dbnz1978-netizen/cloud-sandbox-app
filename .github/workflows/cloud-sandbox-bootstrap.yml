@@ -1,0 +1,95 @@
+name: Cloud Sandbox - Bootstrap and update
+
+run-name: Cloud Sandbox bootstrap/update - ${{ github.event_name }} - ${{ github.run_id }}
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/cloud-sandbox-bootstrap.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 1"
+
+concurrency:
+  group: cloud-sandbox-bootstrap-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bootstrap:
+    name: Download, verify and prepare Cloud Sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the target repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the central Cloud Sandbox source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.CLOUD_SANDBOX_SOURCE_REPOSITORY || 'dbnz1978-netizen/cloud-sandbox-app' }}
+          ref: ${{ vars.CLOUD_SANDBOX_SOURCE_BRANCH || 'main' }}
+          token: ${{ secrets.CLOUD_SANDBOX_SOURCE_TOKEN || github.token }}
+          path: .cloud-sandbox-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Prepare a safe installation/update branch
+        env:
+          GH_TOKEN: ${{ secrets.CLOUD_SANDBOX_INSTALL_TOKEN || github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          SOURCE_REPOSITORY: ${{ vars.CLOUD_SANDBOX_SOURCE_REPOSITORY || 'dbnz1978-netizen/cloud-sandbox-app' }}
+          SOURCE_BRANCH: ${{ vars.CLOUD_SANDBOX_SOURCE_BRANCH || 'main' }}
+        run: |
+          python .cloud-sandbox-source/.github/scripts/cloud_sandbox_bootstrap.py \
+            --source-root .cloud-sandbox-source \
+            --target-root . \
+            --source-repository "$SOURCE_REPOSITORY" \
+            --source-branch "$SOURCE_BRANCH"
+
+      - name: Add bootstrap report and prepared package to the Actions summary
+        if: always()
+        shell: bash
+        run: |
+          REPORT="cloud-sandbox-output/bootstrap-install/report.json"
+          if [ -f "$REPORT" ]; then
+            echo "## Cloud Sandbox bootstrap/update" >> "$GITHUB_STEP_SUMMARY"
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("cloud-sandbox-output/bootstrap-install/report.json").read_text(encoding="utf-8"))
+          print(f"- Status: **{report.get('status', 'unknown')}**")
+          print(f"- Package version: `{report.get('version', 'unknown')}`")
+          print(f"- Source commit: `{report.get('source_commit', 'unknown')}`")
+          if report.get("pull_request_url"):
+              print(f"- Pull Request: {report['pull_request_url']}")
+          if report.get("branch_url"):
+              print(f"- Branch: {report['branch_url']}")
+          for note in report.get("notes", []):
+              print(f"- {note}")
+          for conflict in report.get("conflicts", []):
+              print(f"- **Conflict:** `{conflict.get('path')}` — {conflict.get('reason')}")
+          PY
+          fi
+
+      - name: Upload the report and recovery package
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloud-sandbox-bootstrap-report-${{ github.run_id }}
+          path: cloud-sandbox-output/bootstrap-install/
+          if-no-files-found: warn
+          retention-days: 14
+          include-hidden-files: true

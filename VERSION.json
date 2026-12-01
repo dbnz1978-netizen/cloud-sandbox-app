@@ -1,0 +1,9 @@
+{
+  "schema": "cloud-agent-cloud-sandbox.version",
+  "version": "1.0.0-rc.1",
+  "channel": "candidate",
+  "installer_version": 1,
+  "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
+  "source_branch": "main",
+  "notes": "Первый кандидат с автоматической установкой из центрального источника и безопасной подготовкой обновлений через Pull Request."
+}
