@@ -12,7 +12,7 @@
 2. Включите GitHub Actions в Settings → Actions → General.
 3. Создайте fine-grained Personal Access Token для целевого репозитория и сохраните его в Settings → Secrets and variables → Actions как `CLOUD_SANDBOX_INSTALL_TOKEN`. Выдайте только нужному репозиторию права **Contents: Read and write**, **Workflows: Read and write**, **Pull requests: Read and write**.
 4. Центральный источник `dbnz1978-netizen/cloud-sandbox-app` публичный. Секрет `CLOUD_SANDBOX_SOURCE_TOKEN` для скачивания пакета не требуется. Не создавайте его без отдельной необходимости.
-5. Добавьте в `main` ровно один файл по пути `.github/workflows/cloud-sandbox-bootstrap.yml`. Содержимое можно взять из [центрального шаблона](https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/template/.github/workflows/cloud-sandbox-bootstrap.yml). Сохраните файл непосредственно в `main`.
+5. Добавьте в `main` ровно один файл по пути `.github/workflows/cloud-sandbox-bootstrap.yml`. Содержимое можно взять из [центрального шаблона](https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/.github/workflows/cloud-sandbox-bootstrap.yml). Сохраните файл непосредственно в `main`.
 
 После сохранения GitHub должен автоматически запустить workflow **Cloud Sandbox - Bootstrap and update**. Это происходит потому, что GitHub проверяет workflow-файлы, присутствующие в commit, вызвавшем событие push. Если автоматический запуск не появился, откройте Actions, выберите этот workflow и нажмите **Run workflow**, указав `main`.
 
@@ -39,7 +39,7 @@
 
 ## Автоматические обновления
 
-После установки этот же workflow запускается по расписанию раз в неделю и вручную через Actions → Run workflow. Если центральная ветка `template` изменилась, установщик готовит отдельный Pull Request с новой версией. Если commit уже установлен, проверка завершается без изменений.
+После установки этот же workflow запускается по расписанию раз в неделю и вручную через Actions → Run workflow. Если центральная ветка `main` изменилась, установщик готовит отдельный Pull Request с новой версией. Если commit уже установлен, проверка завершается без изменений.
 
 В каждом установленном экземпляре создаются:
 
@@ -52,7 +52,7 @@
 
 - Для первого запуска целевой репозиторий должен быть пустым, кроме файла установщика.
 - На текущем этапе источник — ветка `main` публичного репозитория распространения, а не GitHub Release. Поэтому устанавливается последний commit этой ветки.
-- Приватный центральный источник требует доступа и `CLOUD_SANDBOX_SOURCE_TOKEN`. Для действительно простой установки в произвольном аккаунте понадобится публичный канал распространения или выданный доступ.
+- Публичный канал `dbnz1978-netizen/cloud-sandbox-app` доступен другим аккаунтам без `CLOUD_SANDBOX_SOURCE_TOKEN`.
 - Установка ядра песочницы не подключает сайт и не устанавливает PHP на хостинг. Настройка `SITE_HANDLER_API_KEY`, PHP Site Handler и MySQL выполняется отдельно, после успешной проверки ядра.
 
 ## Резервный способ
