@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "channel": "candidate",
-  "installer_version": 1,
+  "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Тестовое обновление для проверки обнаружения новой версии и безопасной подготовки обновления в независимой установленной песочнице."
+  "notes": "AI-first установка и обновление по одной ссылке. Обновление выполняется только по явному запросу пользователя; агент проверяет манифесты и SHA-256 и записывает безопасный атомарный commit непосредственно в main."
 }

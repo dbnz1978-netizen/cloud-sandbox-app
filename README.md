@@ -1,36 +1,38 @@
-# Cloud Sandbox — public distribution
+# Cloud Sandbox — публичный источник установки и обновлений
 
-This repository is the public distribution channel for Cloud Sandbox. It contains the versioned package used by the self-starting installer in independent GitHub repositories.
+Этот репозиторий содержит проверенный версионируемый пакет Cloud Sandbox.
 
-The development source remains separate. Only reviewed, tested snapshots are published here. The distribution branch is main; the installed version is recorded in VERSION.json.
+## Установка и обновление через ИИ
 
-## Start here
+Для обеих операций используйте одну и ту же ссылку:
 
-Read START_HERE_RU.md for the Russian installation guide. The same guide is included in the package so a new AI agent can install it without previous conversation history.
+**[AI_INSTALL_UPDATE_RU.md — единая инструкция для ИИ](https://github.com/dbnz1978-netizen/cloud-sandbox-app/blob/main/AI_INSTALL_UPDATE_RU.md)**
 
-Recommended installation method:
+Пользователь создаёт действительно пустой целевой GitHub-репозиторий и передаёт ИИ:
 
-1. Create a new, empty target GitHub repository.
-2. Add the single workflow file .github/workflows/cloud-sandbox-bootstrap.yml to the target repository's main branch.
-3. Configure the target repository's CLOUD_SANDBOX_INSTALL_TOKEN secret with the minimum permissions specified in the guide.
-4. Save the workflow file. GitHub Actions starts the bootstrap automatically; use Actions → Run workflow if a manual start is needed.
-5. Review the installation Pull Request and merge it only after inspecting its diff.
-6. Confirm the full install by running Cloud sandbox - First install and readiness check and checking the published sandbox-results/ branch.
+1. ссылку на инструкцию выше;
+2. ссылку на свой целевой репозиторий;
+3. команду «Установи Cloud Sandbox» или «Проверь и установи обновление».
 
-The installer reads the package from this public repository, validates file paths and SHA-256 values, compares the installed manifest, preserves independent user changes, and proposes all installation/update changes through a separate branch and Pull Request. It does not write directly to the target repository's main.
+ИИ читает актуальные VERSION.json и DISTRIBUTION_MANIFEST.json, проверяет SHA-256 всех файлов пакета, определяет, нужна ли установка или обновление, сохраняет пользовательские изменения и при наличии прав записывает результат непосредственно в main целевого репозитория.
 
-## Current package
+**Обновления выполняются только по явному запросу пользователя.** Нет еженедельного расписания, фоновой проверки новых версий или обязательного Pull Request в целевом репозитории.
 
-- Version: see VERSION.json
-- Installation and update instructions: docs/AUTO_INSTALL_RU.md
-- AI copy/paste instruction: INSTALL_PROMPT_FOR_AI_RU.txt
-- Manual ZIP fallback: docs/TEMPLATE_SETUP_RU.md
+Для записи ИИ должен быть подключён к GitHub с правами Contents: read/write и Workflows: read/write на целевой репозиторий. Публичный источник открыт для чтения. Не передавайте PAT или секреты в чат.
 
-The initial publication is a release candidate. Do not consider an installation production-ready until the target repository's full setup workflow completes successfully.
+## Техническая информация
 
-## Important boundaries
+- Текущая версия: VERSION.json.
+- Контроль состава пакета и SHA-256: DISTRIBUTION_MANIFEST.json.
+- Манифест установленной копии: INSTALLATION_MANIFEST.json.
+- Резервная инструкция для ручной установки: docs/TEMPLATE_SETUP_RU.md.
+- Полный протокол установки и обновления: AI_INSTALL_UPDATE_RU.md.
+- Проверка установленной песочницы: GitHub Actions workflow **Cloud sandbox - First install and readiness check**.
 
-- This repository is a distribution mirror, not a place to store tasks, browser sessions, site keys, passwords, database configuration or test results.
-- Each installed sandbox must use its own repository secrets and browser-profile encryption key.
-- Installing the sandbox core does not deploy PHP files to a website or configure MySQL. Those are separate operations requiring explicit setup and permission.
-- The private development repository is not made public by publishing this mirror.
+## Границы и безопасность
+
+- Этот репозиторий — только публичный источник. Не храните здесь задания, браузерные сессии, site keys, пароли, конфигурацию БД и результаты.
+- Каждый установленный экземпляр использует собственные секреты и ключ шифрования браузерных профилей.
+- Установка ядра не устанавливает PHP на хостинг и не настраивает MySQL. Это отдельные действия, требующие отдельного разрешения.
+- ИИ не удаляет пользовательские данные. При конфликте обновление останавливается без перезаписи файлов.
+- Приватный репозиторий разработки не становится публичным из-за публикации этого канала.
