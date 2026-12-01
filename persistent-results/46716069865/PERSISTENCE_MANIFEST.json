@@ -1,0 +1,60 @@
+{
+  "status": "published",
+  "execution_status": "success",
+  "execute_step_outcome": "success",
+  "repository": "dbnz1978-netizen/cloud-sandbox-app",
+  "run_id": "46716069865",
+  "run_attempt": 1,
+  "source_commit": "6e0d2c64a662c8dde8a83be6cda628338c954f78",
+  "results_branch": "sandbox-results/run-46716069865-attempt-1",
+  "published_at_utc": "2026-12-01T18:34:08.545882+00:00",
+  "persisted_file_count": 8,
+  "persisted_bytes": 4280,
+  "artifact_only_file_count": 0,
+  "artifact_only_files": [],
+  "excluded_sensitive_file_count": 0,
+  "excluded_sensitive_files": [],
+  "persisted_files": [
+    {
+      "path": "dispatch.json",
+      "size_bytes": 476,
+      "sha256": "3be26dc465debd2a76060b87b36ec6205913f9c7c58f78956d7df832cea2e737"
+    },
+    {
+      "path": "summary.json",
+      "size_bytes": 1324,
+      "sha256": "f634861e9862c9d11dfc636aeda721c75f2476bcd2df1943e0d9e8626b407a48"
+    },
+    {
+      "path": "summary.md",
+      "size_bytes": 688,
+      "sha256": "afdcccbbffdd4910fde9584ac846d0dc48de1b9a56fdd93d9769e56eba7fdaae"
+    },
+    {
+      "path": "tasks/setup-e2e-probe/artifacts/setup-e2e.json",
+      "size_bytes": 151,
+      "sha256": "56e9d520e29f4933c1b47c0d341de7cf4943b1c6637e4d0437894c9032fedcca"
+    },
+    {
+      "path": "tasks/setup-e2e-probe/result.json",
+      "size_bytes": 821,
+      "sha256": "a2ed3cabae6b4f18d3f9be7134d8026184b9c58d40c98c5b2b3522fe25a6cbbb"
+    },
+    {
+      "path": "tasks/setup-e2e-probe/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/setup-e2e-probe/stdout.log",
+      "size_bytes": 24,
+      "sha256": "86968ab8d0cf262efb385f10f5ddad183a317338530439584b4022633dd0f86b"
+    },
+    {
+      "path": "tasks/setup-e2e-probe/workspace/_cloud_task.py",
+      "size_bytes": 796,
+      "sha256": "12d8a21283a991e8c5e516599ae2f8eb0d10a846b4be4c0b9f68551dda86dcde"
+    }
+  ],
+  "actions_artifact": "cloud-sandbox-task-results-46716069865"
+}
