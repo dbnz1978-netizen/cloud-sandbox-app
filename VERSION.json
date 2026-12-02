@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.9",
   "channel": "candidate",
   "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Единая главная инструкция для ИИ по первой установке, обновлению целевого GitHub-репозитория, первичному подключению PHP Site Handler и дальнейшей работе с сайтом. Обновления выполняются только по явному запросу пользователя."
+  "notes": "Автоматическое создание целевого Private-репозитория через GitHub connector или авторизованный gh CLI; инструкция больше не предлагает пользователю создавать репозиторий вручную. Добавлен пример 3.mebelshop-24.ru → 3-mebelshop-24-ru."
 }
