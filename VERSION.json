@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.7",
   "channel": "candidate",
   "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Единая главная инструкция для ИИ по первой установке, обновлению целевого GitHub-репозитория, первичному подключению PHP Site Handler и дальнейшей работе с сайтом. Обновления выполняются только по явному запросу пользователя."
+  "notes": "Имя целевого репозитория однозначно строится из полного домена (например, segwaymoto.ru → segwaymoto-ru); вводится проверяемая SITE_BINDING.json для защиты от дубликатов и ошибочной привязки домена."
 }
