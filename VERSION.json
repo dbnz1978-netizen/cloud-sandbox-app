@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.7",
+  "version": "1.0.0-rc.8",
   "channel": "candidate",
   "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Имя целевого репозитория однозначно строится из полного домена (например, segwaymoto.ru → segwaymoto-ru); вводится проверяемая SITE_BINDING.json для защиты от дубликатов и ошибочной привязки домена."
+  "notes": "Добавлена обязательная пауза при первом подключении: пользователь размещает первичный updater.php, получает одноразовый ключ и добавляет SITE_HANDLER_API_KEY в Repository Secrets; ИИ продолжает после подтверждения."
 }
