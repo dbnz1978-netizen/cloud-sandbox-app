@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.8",
+  "version": "1.0.0-rc.9",
   "channel": "candidate",
   "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Добавлена обязательная пауза при первом подключении: пользователь размещает первичный updater.php, получает одноразовый ключ и добавляет SITE_HANDLER_API_KEY в Repository Secrets; ИИ продолжает после подтверждения."
+  "notes": "Автоматическое создание целевого Private-репозитория через GitHub connector или авторизованный gh CLI; инструкция больше не предлагает пользователю создавать репозиторий вручную. Добавлен пример 3.mebelshop-24.ru → 3-mebelshop-24-ru."
 }
