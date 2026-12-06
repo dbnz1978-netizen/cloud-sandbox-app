@@ -3,9 +3,9 @@
   "manifest_version": 1,
   "distribution_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "distribution_branch": "main",
-  "published_at_utc": "2026-12-06T09:35:07.889Z",
+  "published_at_utc": "2026-12-06T10:15:00Z",
   "source_commit": "5d4ed7022a27981fee970026a576cb08211728d2",
-  "version": "1.0.0-rc.11",
+  "version": "1.0.0-rc.12",
   "channel": "candidate",
   "files": {
     ".gitattributes": "f87f91da286fdeb9950189947c212857df3e79d44afafa3374d39d6bc348fcde",
@@ -22,13 +22,13 @@
     ".github/workflows/windows-appcontainer-isolation-test.yml": "690d7c5f9c4e0cd15bac7fc0f1288eb6eb6710365118bda71325367f42f5e556",
     ".github/workflows/windows-job-object-isolation-test.yml": "9c72b637fc6ea250cf35448c22c8f401f8f1c91a58dc165976f74baf1e58a0da",
     ".gitignore": "f298b22d35f0152ba7ff50bae6e72bad88a5c57cf5d920985b997a6d9f71ed2a",
-    "AI_INSTALL_UPDATE_RU.md": "e7b4ef77de793dfbada9ff3f8216c2615ed654ddfeacce8a7d7ecef94e1c4917",
+    "AI_INSTALL_UPDATE_RU.md": "f02957a37a5a7a8308ef7b0ae3f456c257f17993240cf9d9574038874a05e927",
     "AI_START_RU.md": "3a3ebd084bdc87067633756723f9bb04894d032bff1edf45775f6d09f67403f8",
     "CHATGPT_INSTRUCTIONS.md": "3b7d3933621aff666b7baef85cb50fbe88d192a49b931447238538bb3e557474",
     "INSTALL_PROMPT_FOR_AI_RU.txt": "bf5e3a0c665d6153eb094310efbe071b3acf4b7d248ffdb53839dcd4921d5d81",
     "README.md": "ad0ad11f08d109f1c1c24937a8e8e7a1a6117df278bd64828fd2dd9c391aa6fb",
     "START_HERE_RU.md": "cdc7a2e80b77ff91a0f03c08101fa0394b537e126d0f96d763afee24c5cd76c4",
-    "VERSION.json": "5fd167f6eb6ad95e7e09abfdf3586cff75287e9b9d88139dfafcd930574663d5",
+    "VERSION.json": "bd6ac658870365a492ac6187266c4066a147e3273844a1171e9034518f10d76c",
     "controls/README.txt": "efba9261461ba4602381aa08ce3bd594bb488bcdb74374099d943caa1bf9d9e1",
     "docs/AI_SITE_OPERATIONS_RU.md": "261e73359e10548b5ab90d0da78eef50bfc1d597b4a8414642e95e0487a432cd",
     "docs/AUTO_INSTALL_RU.md": "3e6e8591c8d6bdd8430dfa94e76bf99842d33bb86fcbf4be59885edc25978637",
@@ -76,6 +76,9 @@
     "site-handler/manifest.json": "096357a8e25dee724c03d1ea00cc27cf8d5a74d8f46340e4e37e32a9f518af62",
     "site-handler/tests/test_updater.php": "23d2f641bdebe7eeaca3eccc522449668d853f22876f136a730150ba91f0cf7b",
     "site-handler/updater/updater.php": "d1243b87786200a5650504352db85b53a7480fcca4033d8f1a7a73a87a8b929b",
-    "uploads/README.txt": "c28adf4866b41567310a1f65dab6e2c4d67a23213b39a0cd6abc6ad9d18fc0a7"
+    "uploads/README.txt": "c28adf4866b41567310a1f65dab6e2c4d67a23213b39a0cd6abc6ad9d18fc0a7",
+    "sandbox/distribution_manifest.py": "6b2d29974583ebfb4def9b27ab90cb318afde011af92ee1a9d772c780a78ceb8",
+    "sandbox/distribution_manifest_test.py": "c921546487f1b085c6f3ed3bef97c4f632ef0880648b02c01692619aaa6667de",
+    ".github/workflows/cloud-sandbox-distribution-integrity.yml": "ba7e4dd08c85d189761de68cd05297c3f657510ba255a436e28a3f6e7aad0e5d"
   }
 }
