@@ -1,9 +1,9 @@
 {
   "schema": "cloud-agent-cloud-sandbox.version",
-  "version": "1.0.0-rc.12",
+  "version": "1.0.0-rc.13",
   "channel": "candidate",
   "installer_version": 2,
   "source_repository": "dbnz1978-netizen/cloud-sandbox-app",
   "source_branch": "main",
-  "notes": "Добавлена обязательная автоматическая проверка целостности дистрибутива: сравнение точного состава файлов, VERSION.json, версии/канала и SHA-256 всех файлов. Проверка запускается на pull request и каждом push в main; добавлены регрессионные тесты и инструкция по проверке CI."
+  "notes": "В AI_START_RU.md встроена единая инструкция генерации и редактирования изображений через Crazyrouter; секрет CRAZYROUTER_API_KEY подключён к исполнительским workflow и защищён от переопределения заданием. Уточнена политика размеров и разрешений для запросов пользователя."
 }

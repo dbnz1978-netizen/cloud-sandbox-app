@@ -165,7 +165,7 @@ jobs:
           import os
           import sys
 
-          forbidden = {"GITHUB_TOKEN", "GH_TOKEN", "BROWSER_PROFILE_ENCRYPTION_KEY", "SITE_HANDLER_API_KEY"}
+          forbidden = {"GITHUB_TOKEN", "GH_TOKEN", "BROWSER_PROFILE_ENCRYPTION_KEY", "SITE_HANDLER_API_KEY", "CRAZYROUTER_API_KEY"}
           leaked = sorted(name for name in forbidden if os.environ.get(name))
           if leaked:
               raise RuntimeError("Host credentials reached the test task: " + ", ".join(leaked))

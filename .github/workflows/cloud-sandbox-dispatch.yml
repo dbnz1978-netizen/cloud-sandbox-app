@@ -71,6 +71,7 @@ jobs:
           GITHUB_TOKEN: "${{ github.token }}"
           BROWSER_PROFILE_ENCRYPTION_KEY: "${{ secrets.BROWSER_PROFILE_ENCRYPTION_KEY }}"
           SITE_HANDLER_API_KEY: "${{ secrets.SITE_HANDLER_API_KEY }}"
+          CRAZYROUTER_API_KEY: "${{ secrets.CRAZYROUTER_API_KEY }}"
           DISPATCH_MANIFEST: "${{ inputs.manifest_path || '' }}"
         run: |
           $ErrorActionPreference = 'Stop'

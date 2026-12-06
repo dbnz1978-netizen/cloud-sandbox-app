@@ -70,6 +70,7 @@ jobs:
           SANDBOX_WORKERS: "${{ inputs.parallel_workers }}"
           SANDBOX_TASK_TIMEOUT: "${{ inputs.task_timeout_seconds }}"
           SITE_HANDLER_API_KEY: "${{ secrets.SITE_HANDLER_API_KEY }}"
+          CRAZYROUTER_API_KEY: "${{ secrets.CRAZYROUTER_API_KEY }}"
         run: |
           $ErrorActionPreference = 'Stop'
           Write-Host "Starting 16 functional workloads."

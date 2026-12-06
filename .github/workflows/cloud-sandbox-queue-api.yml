@@ -79,6 +79,7 @@ jobs:
           QUEUE_TIMEOUT: "${{ inputs.task_timeout_seconds || '180' }}"
           QUEUE_MAX_WAIT: "${{ inputs.max_wait_seconds || '300' }}"
           SITE_HANDLER_API_KEY: "${{ secrets.SITE_HANDLER_API_KEY }}"
+          CRAZYROUTER_API_KEY: "${{ secrets.CRAZYROUTER_API_KEY }}"
         run: |
           $ErrorActionPreference = 'Stop'
           python -u sandbox/queue_client.py --workers $env:QUEUE_WORKERS --timeout-seconds $env:QUEUE_TIMEOUT --max-wait-seconds $env:QUEUE_MAX_WAIT
