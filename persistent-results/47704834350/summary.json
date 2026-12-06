@@ -1,0 +1,42 @@
+{
+  "status": "success",
+  "started_at_utc": "2026-12-06T21:36:38.656018+00:00",
+  "finished_at_utc": "2026-12-06T21:36:38.703757+00:00",
+  "total_duration_seconds": 0.048,
+  "task_count": 1,
+  "workers_requested": 1,
+  "max_simultaneous_tasks": 1,
+  "counts": {
+    "success": 1,
+    "failed": 0,
+    "timeout": 0
+  },
+  "tasks": [
+    {
+      "id": "setup-e2e-probe",
+      "name": "Run one isolated inbox task and create a report",
+      "attempt": 1,
+      "status": "success",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 0.042,
+      "started_at_utc": "2026-12-06T21:36:38.659397+00:00",
+      "finished_at_utc": "2026-12-06T21:36:38.702988+00:00",
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-u",
+        "D:\\a\\cloud-sandbox-app\\cloud-sandbox-app\\cloud-sandbox-output\\tasks\\setup-e2e-probe\\workspace\\_cloud_task.py"
+      ],
+      "workspace": "tasks/setup-e2e-probe/workspace",
+      "stdout": "tasks/setup-e2e-probe/stdout.log",
+      "stderr": "tasks/setup-e2e-probe/stderr.log",
+      "artifacts": [
+        "tasks/setup-e2e-probe/artifacts/setup-e2e.json"
+      ],
+      "error": null,
+      "attempts_used": 1,
+      "max_retries": 0
+    }
+  ]
+}
